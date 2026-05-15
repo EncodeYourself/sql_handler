@@ -2,9 +2,9 @@ import os
 import json
 
 import numpy as np
-
-import polars as pl
 import logging
+import polars as pl
+
 import gc
 import datetime
 from typing import Union, Optional
@@ -466,15 +466,3 @@ def write_to_mssql_safe(df, table_name, host, user, password, database, driver, 
     
     # Standard write (assumes existing _write_polars_to_mssql helper)
     _write_polars_to_mssql(df, table_name, host, user, password, database, driver, Trusted_Connection, fix_bigints, schema, if_exists, column_dtypes=column_dtypes)
-
-
-
-server = 'localhost'        # Host: localhost, Port: 1433
-database = 'master'              # Default database
-username = 'sa'                  # SQL Server admin user
-password = 'Passw0rd595'
-
-create_pymssql_conn(server, username, password, database)
-create_sqlalchemy_engine(server, username, password, database)
-
-close_all_connections()
